@@ -1,0 +1,90 @@
+/* =========================================================
+   MockMate design tokens
+   All colours, spacing, radii, shadows and type sizes live
+   here. Components must use these variables instead of
+   hard-coded values so the brand stays consistent.
+   ========================================================= */
+
+:root {
+  /* ---- Brand colours (sky blue / turquoise / teal family) ---- */
+  --color-primary: #35c6d6;        /* bright turquoise accent */
+  --color-primary-dark: #087f91;   /* deep teal — buttons, links (AA contrast on white) */
+  --color-primary-deeper: #06606e; /* hover state for primary-dark */
+  --color-primary-soft: #d9f4f7;   /* tinted background for accents */
+  --color-secondary: #16bfae;      /* teal-green secondary accent */
+  --color-secondary-soft: #d8f5f1;
+  --color-sky: #5fb8f0;            /* sky blue for charts & highlights */
+  --color-sky-soft: #e3f1fc;
+
+  /* ---- Neutrals ---- */
+  --color-background: #f2f9fe;
+  --color-surface: #ffffff;
+  --color-surface-soft: #e9f5fd;
+  --color-text: #123e55;
+  --color-text-strong: #0b2b3d;
+  --color-text-muted: #5f7a8c;     /* darkened from #738C9D for readable contrast */
+  --color-border: #daeaf3;
+  --color-border-strong: #bcd7e6;
+
+  /* ---- Status colours ---- */
+  --color-success: #13896f;
+  --color-success-soft: #dcf4ec;
+  --color-warning: #b4690e;
+  --color-warning-soft: #fdf0dc;
+  --color-danger: #c2413b;
+  --color-danger-soft: #fbe5e3;
+  --color-info: #2a7fc1;
+  --color-info-soft: #e1effa;
+
+  /* ---- Typography ---- */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --text-hero: clamp(2.4rem, 5vw, 3.9rem);
+
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ---- Radii (kept modest on purpose) ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (soft, blue-tinted) ---- */
+  --shadow-xs: 0 1px 2px rgba(18, 62, 85, 0.06);
+  --shadow-sm: 0 2px 8px rgba(18, 62, 85, 0.06);
+  --shadow-md: 0 8px 24px rgba(18, 62, 85, 0.08);
+  --shadow-lg: 0 18px 48px rgba(18, 62, 85, 0.12);
+  --focus-ring: 0 0 0 3px rgba(53, 198, 214, 0.45);
+
+  /* ---- Layout ---- */
+  --container-width: 1200px;
+  --sidebar-width: 248px;
+  --navbar-height: 72px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}

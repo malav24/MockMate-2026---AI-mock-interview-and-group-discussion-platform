@@ -1,0 +1,33 @@
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-base);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.light {
+  background: var(--color-surface-soft);
+  color: var(--color-text-strong);
+  border: 1px solid var(--color-border);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-text-strong);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+}
+
+.warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.critical {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}

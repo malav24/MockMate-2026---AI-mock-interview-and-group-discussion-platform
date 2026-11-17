@@ -1,0 +1,38 @@
+.htmlWrapper {
+  pointer-events: none;
+}
+
+/* The laptop display: the same soft ice-blue backdrop as the dashboard */
+.screen {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(94, 214, 224, 0.28), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(126, 184, 232, 0.24), transparent 50%),
+    linear-gradient(160deg, #f4fbfe 0%, #e7f5fa 55%, #dcf0f6 100%);
+  user-select: none;
+  backface-visibility: hidden;
+}
+
+/* Scroll container — scrolled programmatically only.
+   position: relative makes it the offsetParent for getOffsetWithin(). */
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Mirrors DashboardLayout's <main>: same max-width and padding */
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 128px var(--space-8) var(--space-20);
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 38%);
+  pointer-events: none;
+}

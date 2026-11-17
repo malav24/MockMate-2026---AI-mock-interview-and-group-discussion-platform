@@ -1,0 +1,11 @@
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Decorative only: the canvas (and R3F's wrapper divs) never capture clicks
+   or block scrolling. Pointer movement is read from the whole page instead. */
+.canvasWrap * {
+  pointer-events: none !important;
+}

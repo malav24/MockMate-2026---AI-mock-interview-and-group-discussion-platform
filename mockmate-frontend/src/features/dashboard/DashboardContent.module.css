@@ -1,0 +1,71 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* ---- Welcome ---- */
+.welcome {
+  margin-bottom: calc(var(--space-4) * -1);
+}
+
+.date {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---- Bottom row ---- */
+.bottomGrid {
+  display: grid;
+  /* minmax(0, …) lets long rows shrink instead of widening the page on phones */
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/*
+ * Semi-transparent white surfaces for the panels on this page only, so the
+ * animated background softly shows through while text stays readable.
+ * (Scoped to the dashboard — the shared .panel class is unchanged elsewhere.)
+ */
+.content :global(.panel) {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(218, 234, 243, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(18, 62, 85, 0.05);
+}
+
+@media (max-width: 1080px) {
+  .bottomGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .content :global(.panel) {
+    background: #fff;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}

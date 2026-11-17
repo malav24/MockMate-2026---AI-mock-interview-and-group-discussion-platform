@@ -1,0 +1,148 @@
+/* Full-screen stage above the dashboard (navbar is z-index 100) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  /* Bright ice-blue / turquoise product-shot backdrop */
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at 18% 18%, rgba(94, 214, 224, 0.32), transparent 45%),
+    radial-gradient(circle at 85% 78%, rgba(126, 184, 232, 0.3), transparent 50%),
+    linear-gradient(165deg, #f3fbfe 0%, #e3f4f9 50%, #d3edf5 100%);
+  opacity: 1;
+  transition: opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.revealing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.stage > div {
+  /* R3F's canvas wrapper */
+  touch-action: manipulation;
+}
+
+.top {
+  position: absolute;
+  top: clamp(1.5rem, 6vh, 4rem);
+  left: 0;
+  right: 0;
+  padding: 0 var(--space-6, 1.5rem);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-teal, #0e8f99);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  color: var(--color-navy, #0f2a44);
+}
+
+.controls {
+  position: absolute;
+  bottom: clamp(1.5rem, 6vh, 3.5rem);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0 1rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #4b6478);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.openButton,
+.skipButton {
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.openButton {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #14b8c4, #0e8f99);
+  box-shadow: 0 10px 24px rgba(14, 143, 153, 0.28);
+}
+
+.openButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(14, 143, 153, 0.34);
+}
+
+.skipButton {
+  border: 1px solid rgba(15, 42, 68, 0.15);
+  color: var(--color-navy, #0f2a44);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.skipButton:hover {
+  background: #fff;
+}
+
+.openButton:focus-visible,
+.skipButton:focus-visible {
+  outline: 3px solid rgba(20, 184, 196, 0.55);
+  outline-offset: 3px;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.srStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .top,
+  .controls {
+    transition-duration: 0.2s;
+  }
+  .hidden {
+    transform: none;
+  }
+}

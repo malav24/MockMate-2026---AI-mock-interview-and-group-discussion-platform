@@ -1,0 +1,31 @@
+# MockMate API — Python dependencies (Python 3.11 or 3.12 recommended)
+
+# Web framework
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic-settings>=2.4
+
+# Database (SQLite built in; MySQL through PyMySQL)
+sqlalchemy>=2.0
+pymysql>=1.1
+cryptography>=42
+
+# Security
+bcrypt>=4.1
+PyJWT>=2.8
+
+# Resume parsing
+pypdf>=4.0
+python-docx>=1.1
+
+# AI / ML
+google-genai>=1.0                  # Gemini: resume, questions, scoring, group discussion
+faster-whisper>=1.0                # Whisper speech-to-text (runs locally, CPU friendly)
+SpeechRecognition>=3.10            # Google Speech-to-Text fallback
+ultralytics>=8.2                   # YOLO object detection (people, phones)
+opencv-python>=4.9,<5              # OpenCV face and eye detection
+numpy>=1.26
+
+# PDF reports
+reportlab>=4.0

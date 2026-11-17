@@ -1,0 +1,19 @@
+/* Decorative full-screen layer behind the student workspace. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f5fafe;
+}
+
+.layer * {
+  pointer-events: none !important;
+}
+
+@media print {
+  .layer {
+    display: none;
+  }
+}

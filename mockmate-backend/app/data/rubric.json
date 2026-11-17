@@ -1,0 +1,66 @@
+{
+  "content": {
+    "label": "Content",
+    "maxPoints": 50,
+    "measuredBy": "AI answer evaluation",
+    "description": "What you said — relevance, depth and structure of your answers.",
+    "criteria": [
+      {
+        "key": "relevance",
+        "label": "Relevance to the question",
+        "maxPoints": 20
+      },
+      {
+        "key": "depth",
+        "label": "Depth & accuracy",
+        "maxPoints": 20
+      },
+      {
+        "key": "structure",
+        "label": "Structure (e.g. STAR)",
+        "maxPoints": 10
+      }
+    ]
+  },
+  "delivery": {
+    "label": "Delivery",
+    "maxPoints": 30,
+    "measuredBy": "Speech analysis",
+    "description": "How you said it — speaking pace, clarity and filler words.",
+    "criteria": [
+      {
+        "key": "pace",
+        "label": "Speaking pace",
+        "maxPoints": 10
+      },
+      {
+        "key": "fluency",
+        "label": "Filler words & fluency",
+        "maxPoints": 10
+      },
+      {
+        "key": "clarity",
+        "label": "Clarity",
+        "maxPoints": 10
+      }
+    ]
+  },
+  "presence": {
+    "label": "Presence",
+    "maxPoints": 20,
+    "measuredBy": "Computer vision",
+    "description": "How you came across — gaze towards the camera and posture.",
+    "criteria": [
+      {
+        "key": "eyeContact",
+        "label": "Gaze & eye contact",
+        "maxPoints": 10
+      },
+      {
+        "key": "composure",
+        "label": "Posture & composure",
+        "maxPoints": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+# MockMate — the whole platform with one command:
+#   docker compose up --build
+# Web app: http://localhost:8080   ·   API docs: http://localhost:8000/docs
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: mockmate
+      MYSQL_USER: mockmate
+      MYSQL_PASSWORD: mockmate
+      MYSQL_ROOT_PASSWORD: mockmate-root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-umockmate", "-pmockmate"]
+      interval: 5s
+      retries: 20
+
+  backend:
+    build: ./mockmate-backend
+    env_file:
+      - path: ./mockmate-backend/.env
+        required: false
+    environment:
+      DATABASE_URL: mysql+pymysql://mockmate:mockmate@mysql:3306/mockmate
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - model-cache:/root/.cache   # Whisper and YOLO weights are downloaded once
+      - gd-media:/app/media        # generated group-discussion voices
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./mockmate-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
+  model-cache:
+  gd-media:

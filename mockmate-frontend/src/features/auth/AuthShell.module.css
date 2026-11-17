@@ -1,0 +1,100 @@
+.shell {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.formSide {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.formInner {
+  width: 100%;
+  max-width: 440px;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+.brandSide {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: var(--space-12);
+  background: var(--color-surface-soft);
+  border-left: 1px solid var(--color-border);
+}
+
+.brandInner {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-strong);
+  margin-bottom: var(--space-8);
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.highlights li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.highlights li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Decorative orbit rings */
+.rings span {
+  position: absolute;
+  border: 1px solid rgba(53, 198, 214, 0.35);
+  border-radius: 50%;
+}
+
+.rings span:nth-child(1) { width: 380px; height: 380px; right: -220px; bottom: -200px; }
+.rings span:nth-child(2) { width: 560px; height: 560px; right: -310px; bottom: -290px; }
+.rings span:nth-child(3) { width: 740px; height: 740px; right: -400px; bottom: -380px; border-style: dashed; }
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brandSide {
+    display: none;
+  }
+}

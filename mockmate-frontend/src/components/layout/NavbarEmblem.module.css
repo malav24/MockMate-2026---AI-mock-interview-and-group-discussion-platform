@@ -1,0 +1,34 @@
+.emblem {
+  position: relative;
+  display: inline-block;
+  width: 66px;
+  height: 36px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.emblem canvas {
+  pointer-events: none !important;
+}
+
+.static {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+  padding: 6px 4px;
+}
+
+.mic {
+  width: 9px;
+  height: 15px;
+  margin-right: 4px;
+  border: 2px solid var(--color-primary-dark);
+  border-radius: 6px;
+}
+
+.bar {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}

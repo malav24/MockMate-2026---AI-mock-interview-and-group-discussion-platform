@@ -1,0 +1,81 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.uploadColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.analyseButton {
+  align-self: flex-start;
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.errorBox span {
+  flex: 1;
+}
+
+.tips {
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.tipsTitle {
+  font-size: var(--text-base);
+}
+
+.tips ul {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.tips li + li {
+  margin-top: var(--space-2);
+}
+
+.result {
+  margin-top: var(--space-10);
+}
+
+.continueRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.continueRow p {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tips {
+    padding: var(--space-4) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}

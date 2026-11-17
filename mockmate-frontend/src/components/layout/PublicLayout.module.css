@@ -1,0 +1,24 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--space-4);
+  top: -60px;
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary-dark);
+  color: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.skipLink:focus {
+  top: var(--space-4);
+}

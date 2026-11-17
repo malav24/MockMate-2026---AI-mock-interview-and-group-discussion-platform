@@ -1,0 +1,192 @@
+[
+  {
+    "id": "ai-jobs",
+    "title": "Should artificial intelligence replace human jobs?",
+    "category": "Technology",
+    "difficulty": "intermediate",
+    "context": "AI tools now automate tasks in customer support, coding, design and manufacturing. The debate is about productivity, unemployment, reskilling and who benefits.",
+    "for": [
+      "Automation removes repetitive work and raises productivity, which can lower prices for everyone.",
+      "Past technology shifts, like ATMs and spreadsheets, changed jobs more than they destroyed them.",
+      "AI can work in dangerous or tedious roles where human error is costly.",
+      "New roles appear around AI itself: data labelling, model auditing, prompt and workflow design."
+    ],
+    "against": [
+      "Displacement is fast, but retraining is slow and expensive for mid-career workers.",
+      "Productivity gains can concentrate with a few companies instead of reaching workers.",
+      "Jobs that need empathy and judgement, like nursing or teaching, lose quality when automated.",
+      "Entry-level tasks are the first to be automated, which removes the ladder for freshers."
+    ]
+  },
+  {
+    "id": "remote-work",
+    "title": "Is remote work better than working from the office?",
+    "category": "Workplace",
+    "difficulty": "beginner",
+    "context": "After 2020 many companies moved to remote or hybrid work, and several are now asking employees to return to the office.",
+    "for": [
+      "Remote work saves commuting time and lets companies hire talent from any city.",
+      "Many people do deep, focused work better at home without office interruptions.",
+      "Lower office costs can be reinvested in salaries and tools.",
+      "It opens jobs to caregivers and people with disabilities."
+    ],
+    "against": [
+      "Freshers learn faster by watching experienced colleagues in person.",
+      "Spontaneous collaboration and culture are harder to build over video calls.",
+      "The line between work and home blurs, which can increase burnout.",
+      "Not every role or every home has the space and connectivity for remote work."
+    ]
+  },
+  {
+    "id": "social-media-youth",
+    "title": "Does social media do more harm than good for young people?",
+    "category": "Society",
+    "difficulty": "beginner",
+    "context": "Most students spend hours a day on social platforms. The question is about learning, connection, mental health and misinformation.",
+    "for": [
+      "Social media gives young people free access to learning, mentors and opportunities.",
+      "It helps students build communities and find people with similar interests.",
+      "Creators and small businesses can reach customers without big budgets.",
+      "It amplifies voices that traditional media ignored."
+    ],
+    "against": [
+      "Endless feeds are designed for attention, which hurts focus and sleep.",
+      "Comparison with curated lives can damage self-esteem.",
+      "Misinformation spreads faster than corrections.",
+      "Cyberbullying follows students home and is hard to escape."
+    ]
+  },
+  {
+    "id": "ev-india",
+    "title": "Are electric vehicles the right solution for India's transport future?",
+    "category": "Environment",
+    "difficulty": "intermediate",
+    "context": "India is pushing electric two-wheelers, buses and cars through subsidies, while most electricity still comes from coal.",
+    "for": [
+      "EVs cut urban air pollution at the point of use, where people breathe it.",
+      "They reduce dependence on imported crude oil.",
+      "Running and maintenance costs are lower, especially for two-wheelers and fleets.",
+      "As the grid adds solar and wind, every EV gets cleaner over its lifetime."
+    ],
+    "against": [
+      "On a coal-heavy grid, lifecycle emissions are only modestly lower.",
+      "Charging infrastructure is thin outside big cities.",
+      "Battery minerals and recycling create new supply-chain and waste problems.",
+      "Better public transport may reduce emissions more than replacing private cars."
+    ]
+  },
+  {
+    "id": "four-day-week",
+    "title": "Should companies adopt a four-day work week?",
+    "category": "Workplace",
+    "difficulty": "intermediate",
+    "context": "Pilots in the UK, Iceland and Japan tested 32-hour weeks with the same pay. Results and critics differ by industry.",
+    "for": [
+      "Pilot studies reported similar output with less burnout and lower attrition.",
+      "A shorter week is a strong hiring advantage.",
+      "Focused time encourages fewer, better meetings.",
+      "Employees get more time for family, health and learning."
+    ],
+    "against": [
+      "Customer-facing and shift-based work cannot simply drop a day.",
+      "Packing work into four days can raise daily stress.",
+      "Pilots were voluntary, so results may not hold across all companies.",
+      "Small businesses may not afford the coverage gaps."
+    ]
+  },
+  {
+    "id": "online-education",
+    "title": "Can online education replace traditional classrooms?",
+    "category": "Education",
+    "difficulty": "beginner",
+    "context": "Online courses, recorded lectures and AI tutors are widely available, while colleges still rely on campus teaching and labs.",
+    "for": [
+      "Online learning lets students learn at their own pace and replay difficult parts.",
+      "It brings top teachers to students in small towns.",
+      "Costs are lower for both institutions and learners.",
+      "Working professionals can upskill without leaving their jobs."
+    ],
+    "against": [
+      "Labs, workshops and hands-on skills need physical presence.",
+      "Completion rates for online courses are low without peer pressure.",
+      "Not every student has a quiet space, a device and stable internet.",
+      "Campus life builds soft skills, networks and confidence."
+    ]
+  },
+  {
+    "id": "startup-vs-mnc",
+    "title": "Is joining a startup better than joining a large company as a fresher?",
+    "category": "Careers",
+    "difficulty": "beginner",
+    "context": "Graduates often choose between the responsibility of a startup and the structure and stability of a multinational.",
+    "for": [
+      "Startups give freshers ownership of real problems from the first month.",
+      "You learn many skills quickly because roles are broad.",
+      "Early employees can earn equity and visibility with founders.",
+      "Decisions move fast, so you see the impact of your work."
+    ],
+    "against": [
+      "Large companies offer structured training and mentorship.",
+      "Job security and benefits are stronger in established firms.",
+      "A known brand on the resume can open later opportunities.",
+      "Startups can fail suddenly, and processes may be chaotic."
+    ]
+  },
+  {
+    "id": "data-privacy",
+    "title": "Should personal data privacy come before innovation?",
+    "category": "Technology",
+    "difficulty": "advanced",
+    "context": "Laws such as India's Digital Personal Data Protection Act and the EU's GDPR limit how companies collect and use personal data, which AI products depend on.",
+    "for": [
+      "Without trust, users stop sharing data, which hurts innovation in the long run.",
+      "Data breaches cause real harm, from fraud to discrimination.",
+      "Clear rules give companies certainty about what is allowed.",
+      "Privacy-preserving techniques show that both goals can coexist."
+    ],
+    "against": [
+      "Strict consent rules raise costs that only big companies can absorb.",
+      "Healthcare and safety research depend on large datasets.",
+      "Over-regulation can push innovation to other countries.",
+      "Users often prefer free, personalised services over strict privacy."
+    ]
+  },
+  {
+    "id": "infrastructure-vs-welfare",
+    "title": "Should developing countries prioritise infrastructure over welfare schemes?",
+    "category": "Economy",
+    "difficulty": "advanced",
+    "context": "Governments must split limited budgets between roads, rail and power on one side, and direct support like food, health and cash transfers on the other.",
+    "for": [
+      "Infrastructure creates jobs and lowers costs for every business.",
+      "Good roads, power and internet multiply the impact of private investment.",
+      "Long-term growth funds future welfare sustainably.",
+      "Infrastructure benefits are shared across regions and generations."
+    ],
+    "against": [
+      "Malnourished or unhealthy people cannot use new infrastructure productively.",
+      "Welfare protects the poorest from shocks right now.",
+      "Large projects face delays, cost overruns and corruption risks.",
+      "Human capital — health and education — drives growth as much as concrete does."
+    ]
+  },
+  {
+    "id": "sustainable-construction",
+    "title": "Should sustainable construction be mandatory, even if it raises building costs?",
+    "category": "Engineering",
+    "difficulty": "intermediate",
+    "context": "Buildings account for a large share of energy use and emissions. Green materials and certifications can add upfront cost.",
+    "for": [
+      "Energy-efficient buildings recover their extra cost through lower bills.",
+      "Mandatory standards create scale, which brings green material prices down.",
+      "Heat-resilient design protects occupants as summers get hotter.",
+      "Construction waste and cement emissions are too large to leave voluntary."
+    ],
+    "against": [
+      "Higher upfront costs can make affordable housing unaffordable.",
+      "Small builders may lack trained engineers and certified suppliers.",
+      "Rigid mandates may not suit every climate zone.",
+      "Incentives may achieve adoption faster than penalties."
+    ]
+  }
+]

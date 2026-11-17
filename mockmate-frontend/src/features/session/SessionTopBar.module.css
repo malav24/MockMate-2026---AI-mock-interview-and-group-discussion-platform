@@ -1,0 +1,82 @@
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+.titleBlock {
+  min-width: 180px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.progress {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.timer strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-strong);
+}
+
+.urgent {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.urgent strong {
+  color: var(--color-danger);
+}
+
+.exit:hover {
+  color: var(--color-danger);
+}
+
+@media (max-width: 720px) {
+  .progress {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .timerLabel {
+    display: none;
+  }
+}

@@ -1,0 +1,100 @@
+.section {
+  padding: var(--space-20) 0;
+}
+
+.header {
+  margin-bottom: var(--space-12);
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  max-width: 640px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.mode {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-6);
+  padding: var(--space-10) var(--space-8) var(--space-10) 0;
+}
+
+.mode + .mode {
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.illustration {
+  width: 160px;
+  height: auto;
+}
+
+.modeTitle {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+
+.modeText {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.practises {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.practises li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.practises svg {
+  color: var(--color-secondary);
+}
+
+.quizNote {
+  margin: 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.quizNote strong {
+  color: var(--color-text-strong);
+}
+
+@media (max-width: 960px) {
+  .modes {
+    grid-template-columns: 1fr;
+  }
+
+  .mode,
+  .mode + .mode {
+    padding: var(--space-8) 0;
+    border-left: 0;
+  }
+
+  .mode + .mode {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 520px) {
+  .mode {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,55 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #eef7fb 55%, #dcedf5 100%);
+  pointer-events: none;
+}
+
+.content {
+  text-align: center;
+  padding: 0 var(--space-6);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+}
+
+.topic {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--color-text-strong);
+  max-width: 24ch;
+}
+
+.line {
+  display: block;
+  width: 120px;
+  height: 3px;
+  margin: var(--space-5) auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  animation: grow 2.4s ease-in-out infinite;
+  transform-origin: left;
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleX(0.1);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.1);
+    transform-origin: right;
+  }
+}

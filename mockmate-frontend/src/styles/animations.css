@@ -1,0 +1,61 @@
+/* =========================================================
+   Reusable keyframe animations. Kept deliberately subtle.
+   All are disabled when the OS asks for reduced motion.
+   ========================================================= */
+
+@keyframes mm-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mm-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+/* Expanding ring used for "recording" / "speaking" indicators */
+@keyframes mm-ripple {
+  0% { box-shadow: 0 0 0 0 rgba(53, 198, 214, 0.45); }
+  100% { box-shadow: 0 0 0 14px rgba(53, 198, 214, 0); }
+}
+
+@keyframes mm-ripple-danger {
+  0% { box-shadow: 0 0 0 0 rgba(194, 65, 59, 0.4); }
+  100% { box-shadow: 0 0 0 12px rgba(194, 65, 59, 0); }
+}
+
+/* Audio equaliser bars */
+@keyframes mm-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes mm-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes mm-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes mm-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Blinking caret for simulated live transcripts */
+@keyframes mm-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,31 @@
+.layout {
+  min-height: 100vh;
+}
+
+/* Room for the floating navbar; makes room for the sidebar on wide screens */
+.main {
+  padding: calc(64px + var(--space-4) + var(--space-12)) var(--space-8) var(--space-20);
+  transition: padding-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.withSidebar {
+  padding-left: calc(var(--sidebar-width) + var(--space-4) + var(--space-8));
+}
+
+/* A spacious centred column */
+.content {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: calc(58px + var(--space-2) + var(--space-8)) var(--space-4) var(--space-12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    transition: none;
+  }
+}

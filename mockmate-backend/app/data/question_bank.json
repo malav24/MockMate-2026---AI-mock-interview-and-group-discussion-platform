@@ -1,0 +1,447 @@
+{
+  "common": {
+    "intro": [
+      {
+        "id": "intro-1",
+        "category": "Introduction",
+        "text": "Tell me about yourself and what draws you to this field.",
+        "tip": "Keep it to about 90 seconds: present, past, and why this role.",
+        "basis": "domain"
+      }
+    ],
+    "behavioural": [
+      {
+        "id": "beh-1",
+        "category": "Behavioural",
+        "text": "Describe a time you disagreed with a teammate. How did you resolve it?",
+        "tip": "Use STAR — Situation, Task, Action, Result.",
+        "basis": "domain"
+      },
+      {
+        "id": "beh-2",
+        "category": "Behavioural",
+        "text": "Tell me about a time you had to learn something new very quickly.",
+        "tip": "Explain how you learned it and what you achieved with it.",
+        "basis": "domain"
+      },
+      {
+        "id": "beh-3",
+        "category": "Behavioural",
+        "text": "Describe a mistake you made on a project and what you learned from it.",
+        "tip": "Own the mistake briefly, then focus on the fix and the lesson.",
+        "basis": "domain"
+      }
+    ],
+    "closing": [
+      {
+        "id": "close-1",
+        "category": "Closing",
+        "text": "Where do you see yourself growing in the next two years?",
+        "tip": "Link your goals to the role and to concrete skills you will build.",
+        "basis": "domain"
+      }
+    ]
+  },
+  "domains": {
+    "computer-science": [
+      {
+        "id": "cs-1",
+        "category": "Technical",
+        "text": "What is the difference between a process and a thread? When would you prefer one over the other?",
+        "tip": "Mention memory sharing, overhead and a real use case.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-2",
+        "category": "Technical",
+        "text": "Explain database indexing. What are the costs of adding too many indexes?",
+        "tip": "Cover read speed versus write cost and storage.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-3",
+        "category": "Technical",
+        "text": "Explain the four pillars of object-oriented programming with an example.",
+        "tip": "Encapsulation, abstraction, inheritance, polymorphism — one example each.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-4",
+        "category": "Technical",
+        "text": "What is the time complexity of searching in a hash table, and when can it degrade?",
+        "tip": "Talk about average versus worst case and collisions.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-5",
+        "category": "Technical",
+        "text": "What is normalisation in databases? Explain up to third normal form.",
+        "tip": "Use a small table example to show each step.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-6",
+        "category": "Technical",
+        "text": "What happens when you type a URL into a browser and press Enter?",
+        "tip": "DNS, TCP/TLS, HTTP request, server response, rendering.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-7",
+        "category": "Technical",
+        "text": "Explain the difference between SQL joins: inner, left, right and full.",
+        "tip": "Describe which rows each one keeps.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-8",
+        "category": "Technical",
+        "text": "What is a deadlock? State the conditions for it and one way to prevent it.",
+        "tip": "Name the four Coffman conditions.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-9",
+        "category": "Technical",
+        "text": "How does a REST API differ from GraphQL? When would you choose each?",
+        "tip": "Compare endpoints, over-fetching and caching.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-10",
+        "category": "Technical",
+        "text": "Explain the difference between a stack and a queue, with a real use for each.",
+        "tip": "Function calls versus task scheduling are good examples.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-11",
+        "category": "Technical",
+        "text": "What is the difference between TCP and UDP?",
+        "tip": "Reliability, ordering, speed — and an application for each.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-12",
+        "category": "Situational",
+        "text": "A production API suddenly becomes slow after a release. How would you investigate?",
+        "tip": "Logs, metrics, recent changes, database queries — in that order.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-13",
+        "category": "Situational",
+        "text": "How would you design a URL-shortening service at a high level?",
+        "tip": "Cover the API, storage, key generation and scaling.",
+        "basis": "domain"
+      },
+      {
+        "id": "cs-14",
+        "category": "Situational",
+        "text": "Your code works on your machine but fails on the server. What would you check?",
+        "tip": "Environment, versions, configuration and dependencies.",
+        "basis": "domain"
+      }
+    ],
+    "civil-engineering": [
+      {
+        "id": "civil-1",
+        "category": "Technical",
+        "text": "What factors decide the choice of foundation for a building?",
+        "tip": "Soil bearing capacity, loads, water table and site conditions.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-2",
+        "category": "Technical",
+        "text": "Explain the difference between one-way and two-way slabs.",
+        "tip": "Use the ratio of long span to short span.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-3",
+        "category": "Technical",
+        "text": "What is the water–cement ratio and how does it affect concrete strength?",
+        "tip": "Relate it to strength, workability and durability.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-4",
+        "category": "Technical",
+        "text": "What is the difference between working stress method and limit state method?",
+        "tip": "Mention safety factors and the IS 456 approach.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-5",
+        "category": "Technical",
+        "text": "Why is curing of concrete important, and for how long should it be done?",
+        "tip": "Hydration, strength gain and typical curing periods.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-6",
+        "category": "Technical",
+        "text": "Explain the slump test and what its result tells you.",
+        "tip": "Describe the procedure and how to read the slump.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-7",
+        "category": "Technical",
+        "text": "What are the different types of loads considered in building design?",
+        "tip": "Dead, live, wind, seismic and snow loads.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-8",
+        "category": "Technical",
+        "text": "What is the purpose of reinforcement in concrete, and why is steel used?",
+        "tip": "Tension capacity and similar thermal expansion.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-9",
+        "category": "Technical",
+        "text": "Explain the difference between a levelling survey and a contour survey.",
+        "tip": "Purpose, instruments and outputs of each.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-10",
+        "category": "Technical",
+        "text": "What is bearing capacity of soil and how is it determined on site?",
+        "tip": "Mention the plate load test and SPT.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-11",
+        "category": "Technical",
+        "text": "How do you prepare a rough cost estimate for a residential building?",
+        "tip": "Plinth-area method versus detailed estimation.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-12",
+        "category": "Situational",
+        "text": "How would you ensure quality control of concrete on site?",
+        "tip": "Materials, batching, cube tests and curing.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-13",
+        "category": "Situational",
+        "text": "A project is behind schedule because of monsoon delays. What would you do?",
+        "tip": "Re-plan the critical path and protect quality.",
+        "basis": "domain"
+      },
+      {
+        "id": "civil-14",
+        "category": "Situational",
+        "text": "You notice workers on site without safety helmets. How would you handle it?",
+        "tip": "Immediate action first, then a lasting fix.",
+        "basis": "domain"
+      }
+    ],
+    "mechanical-engineering": [
+      {
+        "id": "mech-1",
+        "category": "Technical",
+        "text": "State the second law of thermodynamics and give a practical example.",
+        "tip": "Use a refrigerator or heat engine.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-2",
+        "category": "Technical",
+        "text": "What is the difference between casting and forging?",
+        "tip": "Process, grain structure and typical parts.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-3",
+        "category": "Technical",
+        "text": "Explain the difference between stress and strain, and what Young's modulus means.",
+        "tip": "Use the stress–strain curve.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-4",
+        "category": "Technical",
+        "text": "Compare the Otto and Diesel cycles.",
+        "tip": "Ignition method, compression ratio and efficiency.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-5",
+        "category": "Technical",
+        "text": "What are the modes of heat transfer? Give an example of each.",
+        "tip": "Conduction, convection and radiation.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-6",
+        "category": "Technical",
+        "text": "What is the difference between a brittle and a ductile material?",
+        "tip": "Behaviour before fracture, with examples.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-7",
+        "category": "Technical",
+        "text": "Explain what a factor of safety is and how you would choose one.",
+        "tip": "Uncertainty in loads, material and consequences of failure.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-8",
+        "category": "Technical",
+        "text": "What are the different types of gears and where are they used?",
+        "tip": "Spur, helical, bevel, worm — one use each.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-9",
+        "category": "Technical",
+        "text": "What is the difference between a CNC machine and a conventional machine?",
+        "tip": "Automation, accuracy and batch size.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-10",
+        "category": "Technical",
+        "text": "Explain Bernoulli's principle with a real engineering application.",
+        "tip": "A venturimeter or aircraft wing works well.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-11",
+        "category": "Technical",
+        "text": "What is tolerance, and why are fits and tolerances important in manufacturing?",
+        "tip": "Clearance, transition and interference fits.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-12",
+        "category": "Situational",
+        "text": "How would you reduce vibration in a rotating machine?",
+        "tip": "Balancing, alignment, damping and mounts.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-13",
+        "category": "Situational",
+        "text": "A batch of machined parts is failing inspection. How would you find the root cause?",
+        "tip": "Use a structured method such as 5 Whys or a fishbone diagram.",
+        "basis": "domain"
+      },
+      {
+        "id": "mech-14",
+        "category": "Situational",
+        "text": "How would you reduce energy consumption on a production line?",
+        "tip": "Measure first, then target the biggest losses.",
+        "basis": "domain"
+      }
+    ],
+    "human-resources": [
+      {
+        "id": "hr-1",
+        "category": "Situational",
+        "text": "How would you design an onboarding plan for new graduate hires?",
+        "tip": "Before day one, the first week and the first 90 days.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-2",
+        "category": "Situational",
+        "text": "What steps would you take if an employee raises a harassment complaint?",
+        "tip": "Confidentiality, POSH Act process and timelines.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-3",
+        "category": "Technical",
+        "text": "Which metrics would you use to measure recruitment effectiveness?",
+        "tip": "Time to hire, cost per hire, quality of hire, offer acceptance.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-4",
+        "category": "Technical",
+        "text": "What is the difference between recruitment and selection?",
+        "tip": "Attracting candidates versus choosing among them.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-5",
+        "category": "Technical",
+        "text": "Explain the key components of a salary structure in India.",
+        "tip": "Basic, HRA, allowances, PF and gratuity.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-6",
+        "category": "Technical",
+        "text": "What is a performance appraisal? Compare two appraisal methods.",
+        "tip": "For example, 360-degree feedback and MBO.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-7",
+        "category": "Technical",
+        "text": "What are the main objectives of the Industrial Disputes Act?",
+        "tip": "Prevention and settlement of disputes.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-8",
+        "category": "Technical",
+        "text": "How do you identify training needs in an organisation?",
+        "tip": "Organisation, task and individual analysis.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-9",
+        "category": "Technical",
+        "text": "What is employee engagement, and how would you measure it?",
+        "tip": "Surveys, eNPS, attrition and absenteeism.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-10",
+        "category": "Technical",
+        "text": "What is HR analytics? Give an example of a decision it can improve.",
+        "tip": "Attrition prediction is a strong example.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-11",
+        "category": "Technical",
+        "text": "Explain the difference between a job description and a job specification.",
+        "tip": "What the job is versus who fits it.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-12",
+        "category": "Situational",
+        "text": "Attrition in a team has doubled in six months. How would you investigate?",
+        "tip": "Exit data, stay interviews and manager patterns.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-13",
+        "category": "Situational",
+        "text": "How would you handle a conflict between a manager and a team member?",
+        "tip": "Listen to both sides, find facts, agree on actions.",
+        "basis": "domain"
+      },
+      {
+        "id": "hr-14",
+        "category": "Situational",
+        "text": "A strong candidate rejects your job offer. What would you do next?",
+        "tip": "Understand why, then decide whether to renegotiate.",
+        "basis": "domain"
+      }
+    ]
+  }
+}

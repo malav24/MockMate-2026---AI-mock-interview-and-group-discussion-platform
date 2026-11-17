@@ -1,0 +1,33 @@
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  white-space: nowrap;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(20, 184, 196, 0.35);
+  box-shadow: 0 12px 32px rgba(15, 76, 117, 0.16);
+  color: var(--color-navy, #0f2a44);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.tooltip span {
+  color: var(--color-teal, #0e8f99);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    transition: none;
+  }
+}

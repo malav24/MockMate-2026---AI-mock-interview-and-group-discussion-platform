@@ -1,0 +1,40 @@
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.fullWidth .option {
+  flex: 1;
+}
+
+.option {
+  padding: 0.5rem 0.95rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.option:hover {
+  color: var(--color-text-strong);
+}
+
+.selected {
+  background: var(--color-surface);
+  color: var(--color-primary-deeper);
+  box-shadow: var(--shadow-xs);
+}

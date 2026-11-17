@@ -1,0 +1,58 @@
+[
+  {
+    "id": "computer-science",
+    "name": "Computer Science",
+    "shortName": "CS",
+    "programmes": [
+      "B.Tech CSE",
+      "BCA",
+      "M.Sc. Data Science"
+    ],
+    "focusAreas": [
+      "Data structures",
+      "DBMS",
+      "Operating systems",
+      "Projects"
+    ]
+  },
+  {
+    "id": "civil-engineering",
+    "name": "Civil Engineering",
+    "shortName": "Civil",
+    "programmes": [
+      "B.Tech Civil"
+    ],
+    "focusAreas": [
+      "Structural basics",
+      "Construction materials",
+      "Site management"
+    ]
+  },
+  {
+    "id": "mechanical-engineering",
+    "name": "Mechanical Engineering",
+    "shortName": "Mech",
+    "programmes": [
+      "B.Tech Mechanical"
+    ],
+    "focusAreas": [
+      "Thermodynamics",
+      "Manufacturing",
+      "Machine design"
+    ]
+  },
+  {
+    "id": "human-resources",
+    "name": "Human Resources",
+    "shortName": "HR",
+    "programmes": [
+      "MBA (HR)",
+      "BBA"
+    ],
+    "focusAreas": [
+      "Recruitment",
+      "Employee relations",
+      "HR policies"
+    ]
+  }
+]

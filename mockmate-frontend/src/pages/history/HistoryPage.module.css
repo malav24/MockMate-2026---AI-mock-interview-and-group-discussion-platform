@@ -1,0 +1,129 @@
+.filterRow {
+  margin-bottom: var(--space-5);
+  overflow-x: auto;
+}
+
+.tableWrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.table td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: #fafdff;
+}
+
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.mode svg {
+  color: var(--color-primary-dark);
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--color-text-strong);
+}
+
+.outOf {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.actionCell {
+  text-align: right;
+}
+
+.reportLink {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Mobile: each row becomes a stacked card using the data-label values */
+@media (max-width: 760px) {
+  .tableWrap {
+    background: transparent;
+    border: 0;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) 0;
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .table tbody tr td:last-child {
+    border-bottom: 0;
+  }
+
+  .actionCell {
+    justify-content: flex-end !important;
+  }
+
+  .actionCell::before {
+    content: none !important;
+  }
+}

@@ -1,0 +1,33 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--color-text-strong);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.mark {
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.sm .mark { width: 28px; height: 28px; }
+.md .mark { width: 34px; height: 34px; }
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.sm .wordmark { font-size: 1.1rem; }
+
+.wordmark span {
+  color: var(--color-primary-dark);
+}

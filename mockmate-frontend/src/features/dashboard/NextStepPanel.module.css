@@ -1,0 +1,94 @@
+.panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-10);
+  padding: var(--space-8);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(218, 234, 243, 0.9);
+  border-left: 4px solid var(--color-primary-dark);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(18, 62, 85, 0.06);
+}
+
+.title {
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  margin-bottom: var(--space-3);
+}
+
+.text {
+  max-width: 460px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.checklist {
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--color-border);
+}
+
+.checklistHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.checklistHeader strong {
+  color: var(--color-text-strong);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.items li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 50%;
+}
+
+.done {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border-strong);
+}
+
+.done .check {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .checklist {
+    padding: var(--space-6) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
