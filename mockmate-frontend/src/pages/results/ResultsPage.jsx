@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Download, LayoutDashboard, SearchX, AlertTriangle } from 'lucide-react';
+import { Download, LayoutDashboard, SearchX, AlertTriangle, ListChecks } from 'lucide-react';
 import PageTransition from '@/components/common/PageTransition';
 import Button from '@/components/common/Button';
 import Loader from '@/components/common/Loader';
@@ -20,9 +20,10 @@ import styles from './ResultsPage.module.css';
 
 /** One-sentence plain-language summary: strongest and weakest component. */
 function buildOverallSummary(components) {
-  const ranked = [...components].sort((a, b) => b.score / b.maxPoints - a.score / a.maxPoints);
+  const ranked = [...components].sort((a, b) => b.score / (b.maxPoints || 1) - a.score / (a.maxPoints || 1));
   const strongest = ranked[0];
   const weakest = ranked.at(-1);
+  if (!strongest) return 'No gradeable components were recorded for this session.';
   if (strongest.key === weakest.key) return `${strongest.label} was scored.`;
   return `${strongest.label} was your strongest area; focus next on ${weakest.label.toLowerCase()}.`;
 }
@@ -70,6 +71,10 @@ export default function ResultsPage() {
   const totalScore = calculateTotalScore(result);
   const band = getPerformanceBand(totalScore);
   const isQuiz = result.mode === 'quiz';
+  const quizDetails = isQuiz ? result.details ?? {} : null;
+  const quizId = quizDetails?.quizId;
+  const notEvaluated = Number(quizDetails?.notEvaluated ?? 0);
+  const evaluationStatus = quizDetails?.evaluationStatus;
 
   return (
     <PageTransition className={styles.page}>
@@ -80,6 +85,11 @@ export default function ResultsPage() {
           <p className={styles.date}>{formatDateTime(result.date)}</p>
         </div>
         <div className={styles.actions} data-print="hide">
+          {quizId && (
+            <Button variant="secondary" icon={ListChecks} to={`/quiz/${quizId}/review`}>
+              Review answers
+            </Button>
+          )}
           <Button variant="secondary" icon={Download} onClick={() => downloadReportPdf(result.id)}>
             Download PDF report
           </Button>
@@ -96,6 +106,15 @@ export default function ResultsPage() {
         </p>
       )}
 
+      {isQuiz && (notEvaluated > 0 || evaluationStatus === 'unavailable') && (
+        <p className={styles.partial} role="note">
+          <AlertTriangle size={18} aria-hidden="true" />
+          {evaluationStatus === 'unavailable'
+            ? 'No question in this attempt could be graded (the AI grader or code runner was unavailable). No marks were invented — review the attempt for details.'
+            : `${notEvaluated} question(s) could not be graded and were excluded from this score.`}
+        </p>
+      )}
+
       {/* 1. Total score + overall performance */}
       <section className={styles.overview} aria-labelledby="overall-title">
         <ScoreRing score={totalScore} />
@@ -107,7 +126,9 @@ export default function ResultsPage() {
           <p className={styles.summary}>{buildOverallSummary(components)}</p>
           <p className={styles.scaleNote}>
             {isQuiz
-              ? '10 points for each correct answer, out of 100.'
+              ? quizDetails?.generationEngine === 'curated_bank'
+                ? '10 points for each correct answer, out of 100.'
+                : 'Points are split across questions; partial credit is included and ungradeable questions are excluded.'
               : `${components.map((c) => `${c.label} ${c.maxPoints}`).join(' + ')} = 100 points.`}
           </p>
         </div>

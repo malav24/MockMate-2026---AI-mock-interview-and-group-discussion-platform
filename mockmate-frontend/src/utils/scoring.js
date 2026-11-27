@@ -26,16 +26,26 @@ function buildRubricComponents(criteriaScores) {
   });
 }
 
-/** Builds one breakdown row per quiz section. */
+/** Builds one breakdown row per quiz section.
+ *
+ * Legacy results only stored a correct-answer count (10 points each). The
+ * dynamic engine stores earned `score` / `maxScore` points per section, which
+ * include partial credit and exclude questions that could not be evaluated.
+ */
 function buildQuizComponents(sectionScores) {
-  return sectionScores.map((section) => ({
-    key: section.key,
-    label: section.label,
-    description: `${section.correct} of ${section.total} questions correct`,
-    maxPoints: section.total * QUIZ_POINTS_PER_QUESTION,
-    score: section.correct * QUIZ_POINTS_PER_QUESTION,
-    criteria: [],
-  }));
+  return sectionScores.map((section) => {
+    const dynamic = Number.isFinite(section.score) && Number.isFinite(section.maxScore);
+    return {
+      key: section.key,
+      label: section.label,
+      description: dynamic
+        ? `${section.correct} of ${section.total} questions fully correct`
+        : `${section.correct} of ${section.total} questions correct`,
+      maxPoints: dynamic ? section.maxScore : section.total * QUIZ_POINTS_PER_QUESTION,
+      score: dynamic ? section.score : section.correct * QUIZ_POINTS_PER_QUESTION,
+      criteria: [],
+    };
+  });
 }
 
 /** Returns the score components for any result type. */

@@ -1,0 +1,105 @@
+flowchart TB
+    %% Database ER Diagram
+    subgraph Users["Identity"]
+        USR[users]:::entity
+        USR1["id (PK)"]
+        USR2["email (UK)"]
+        USR3["password_hash"]
+        USR4["full_name"]
+        USR5["assigned_domain_id"]
+        USR6["face_registered"]
+        USR7["joined_at"]
+    end
+
+    subgraph Resumes["Resume Analysis"]
+        RES[resumes]:::entity
+        RES1["id (PK)"]
+        RES2["user_id (FK→users)"]
+        RES3["file_name"]
+        RES4["text"]
+        RES5["analysis (JSON)"]
+        RES6["uploaded_at"]
+    end
+
+    subgraph Interviews["Interview Sessions"]
+        INT[interview_sessions]:::entity
+        INT1["id (PK)"]
+        INT2["user_id (FK→users)"]
+        INT3["domain_id"]
+        INT4["difficulty"]
+        INT5["basis"]
+        INT6["questions (JSON)"]
+        INT7["presence (JSON)"]
+        INT8["created_at"]
+        INT9["completed"]
+    end
+
+    subgraph Answers["Spoken Answers"]
+        ANS[answers]:::entity
+        ANS1["id (PK)"]
+        ANS2["session_id (FK→interview_sessions)"]
+        ANS3["question_id"]
+        ANS4["transcript"]
+        ANS5["duration_seconds"]
+        ANS6["word_count"]
+        ANS7["pace_wpm"]
+        ANS8["filler_words"]
+        ANS9["clarity (0..1)"]
+    end
+
+    subgroup Quiz["Quiz Attempts"]
+        QUIZ[quiz_attempts]:::entity
+        QUIZ1["id (PK)"]
+        QUIZ2["user_id (FK→users)"]
+        QUIZ3["question_ids (JSON)"]
+        QUIZ4["category · categories"]
+        QUIZ5["config (JSON)"]
+        QUIZ6["questions (JSON, public)"]
+        QUIZ7["answer_key (JSON, private)"]
+        QUIZ8["submitted_answers (JSON)"]
+        QUIZ9["evaluation (JSON)"]
+        QUIZ10["score · max_score"]
+        QUIZ11["status · result_id"]
+        QUIZ12["started_at · expires_at · submitted_at"]
+    end
+
+    subgroup Results["Results (Scorecard)"]
+        RSLT[results]:::entity
+        RSLT1["id (PK)"]
+        RSLT2["user_id (FK→users)"]
+        RSLT3["mode"]
+        RSLT4["title"]
+        RSLT5["domain_id"]
+        RSLT6["details (JSON)"]
+        RSLT7["criteria_scores (JSON)"]
+        RSLT8["section_scores (JSON)"]
+        RSLT9["strengths · improvements · suggestions"]
+        RSLT10["date"]
+    end
+
+    subgroup GD["Group Discussions"]
+        GD[group_discussions]:::entity
+        GD1["id (PK)"]
+        GD2["user_id (FK→users)"]
+        GD3["topic (JSON)"]
+        GD4["status · elapsed_seconds"]
+        GD5["summary · result_id"]
+        GD6["created_at · ended_at"]
+    end
+
+    GDT[group_discussion_turns]:::entity
+    GDT1["id (PK)"]
+    GDT2["discussion_id (FK→group_discussions)"]
+    GDT3["speaker · kind · text"]
+    GDT4["status · offset_seconds"]
+
+    USR ---|1..N| RES
+    USR ---|1..N| INT
+    INT ---|1..N| ANS
+    USR ---|1..N| QUIZ
+    QUIZ ---|1..1| RSLT
+    USR ---|1..N| RSLT
+    USR ---|1..N| GD
+    GD ---|1..N| GDT
+
+    classDef entity fill:#f5fcfd,stroke:#06606e,stroke-width:2px;

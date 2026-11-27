@@ -9,10 +9,23 @@ const DETAIL_LABELS = {
   questionCount: 'Questions',
   answered: 'Answered',
   attempted: 'Attempted',
+  correct: 'Fully correct',
+  partial: 'Partially correct',
   basis: 'Question source',
   topic: 'Topic',
+  topics: 'Topics',
+  categoryLabels: 'Categories',
+  evaluationStatus: 'Evaluation',
+  notEvaluated: 'Not evaluated',
+  generationEngine: 'Question engine',
   turnsTaken: 'Your contributions',
 };
+
+function displayValue(value) {
+  if (Array.isArray(value)) return value.join(', ') || '—';
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  return value ?? '—';
+}
 
 /** Key facts about the session, shown next to the score breakdown. */
 export default function SessionDetails({ result }) {
@@ -43,7 +56,7 @@ export default function SessionDetails({ result }) {
         {detailEntries.map(([key, value]) => (
           <div key={key}>
             <dt>{DETAIL_LABELS[key]}</dt>
-            <dd>{value}</dd>
+            <dd>{displayValue(value)}</dd>
           </div>
         ))}
         <div>

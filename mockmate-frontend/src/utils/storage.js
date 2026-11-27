@@ -13,6 +13,9 @@ export const STORAGE_KEYS = {
   registeredUsers: 'registered-users',
   resume: 'resume',
   sessionResults: 'session-results',
+  // Dynamic quiz engine (offline mode + resume-safe drafts in live mode).
+  quizAttempts: 'quiz-attempts',
+  quizDraftPrefix: 'quiz-draft:',
 };
 
 export function readStorage(key, fallbackValue = null) {
@@ -37,5 +40,17 @@ export function removeStorage(key) {
     window.localStorage.removeItem(KEY_PREFIX + key);
   } catch {
     // Ignore — nothing to remove.
+  }
+}
+
+/** Suffixes of all stored keys that start with `prefix` (for draft lists). */
+export function listStorageKeys(prefix) {
+  try {
+    const start = KEY_PREFIX + prefix;
+    return Object.keys(window.localStorage)
+      .filter((key) => key.startsWith(start))
+      .map((key) => key.slice(start.length));
+  } catch {
+    return [];
   }
 }

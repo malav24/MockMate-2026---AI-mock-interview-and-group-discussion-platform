@@ -1,0 +1,83 @@
+{
+  "categories": {
+    "aptitude": {
+      "label": "Aptitude",
+      "description": "Quantitative, logical, verbal, data-interpretation and analytical reasoning.",
+      "topics": {
+        "quantitative": "Quantitative Aptitude",
+        "logical": "Logical Reasoning",
+        "verbal": "Verbal Ability",
+        "data-interpretation": "Data Interpretation",
+        "analytical": "Analytical Reasoning"
+      },
+      "formats": ["mcq", "numerical", "short_answer"],
+      "defaultFormats": ["mcq"]
+    },
+    "programming": {
+      "label": "Programming",
+      "description": "Programming fundamentals, data structures and algorithms, code output, debugging and coding problems.",
+      "topics": {
+        "fundamentals": "Programming Fundamentals",
+        "dsa": "Data Structures & Algorithms",
+        "code-output": "Code Output Prediction",
+        "debugging": "Debugging",
+        "coding-problems": "Coding Problems"
+      },
+      "formats": ["mcq", "coding", "short_answer"],
+      "defaultFormats": ["mcq", "coding"]
+    },
+    "technical": {
+      "label": "Technical",
+      "description": "OOP, DBMS, operating systems, networks, software engineering and language-specific topics.",
+      "topics": {
+        "oop": "Object-Oriented Programming",
+        "dbms": "DBMS & SQL",
+        "os": "Operating Systems",
+        "networks": "Computer Networks",
+        "software-engineering": "Software Engineering",
+        "python": "Python",
+        "java": "Java",
+        "c-cpp": "C / C++",
+        "javascript": "JavaScript",
+        "react": "React"
+      },
+      "formats": ["mcq", "coding", "numerical", "short_answer"],
+      "defaultFormats": ["mcq", "short_answer"]
+    }
+  },
+  "formats": {
+    "mcq": {
+      "label": "Multiple choice",
+      "description": "One or more correct options; graded exactly on the server.",
+      "supportsMultiSelect": true
+    },
+    "numerical": {
+      "label": "Numerical answer",
+      "description": "A number typed by the student; graded with normalisation and tolerance.",
+      "supportsMultiSelect": false
+    },
+    "short_answer": {
+      "label": "Short answer",
+      "description": "A written answer graded against a rubric with criterion-level feedback.",
+      "supportsMultiSelect": false
+    },
+    "coding": {
+      "label": "Coding problem",
+      "description": "A complete stdin/stdout program run against visible and hidden tests in an isolated sandbox.",
+      "supportsMultiSelect": false
+    }
+  },
+  "difficulties": {
+    "easy": "Easy — fundamentals and direct recall.",
+    "medium": "Medium — typical placement-level application and reasoning.",
+    "hard": "Hard — multi-step problems, edge cases and deeper analysis.",
+    "mixed": "Mixed — a balanced spread across easy, medium and hard."
+  },
+  "languages": {
+    "python": "Python",
+    "java": "Java",
+    "c": "C",
+    "cpp": "C++",
+    "javascript": "JavaScript"
+  }
+}

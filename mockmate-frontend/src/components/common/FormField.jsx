@@ -133,7 +133,7 @@ export function TextAreaField({ label, hint, error, optional, ...textareaProps }
 }
 
 /** Accessible on/off switch used in settings. */
-export function ToggleSwitch({ label, description, checked, onChange }) {
+export function ToggleSwitch({ label, description, checked, onChange, disabled = false }) {
   const id = useId();
   return (
     <div className={styles.toggleRow}>
@@ -148,8 +148,9 @@ export function ToggleSwitch({ label, description, checked, onChange }) {
         type="button"
         role="switch"
         aria-checked={checked}
+        disabled={disabled}
         className={`${styles.switch} ${checked ? styles.switchOn : ''}`}
-        onClick={() => onChange(!checked)}
+        onClick={() => !disabled && onChange(!checked)}
       >
         <span className={styles.switchThumb} />
       </button>

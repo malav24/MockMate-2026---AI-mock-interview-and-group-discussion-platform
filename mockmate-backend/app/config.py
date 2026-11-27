@@ -12,6 +12,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Values that look like documentation placeholders are not usable credentials.
+_PLACEHOLDER_KEYS = {"", "your-api-key", "your-key-here", "your-key", "changeme", "placeholder", "none"}
+
+
+def _has_usable_key(value: str) -> bool:
+    return str(value or "").strip().lower() not in _PLACEHOLDER_KEYS
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
@@ -33,7 +40,22 @@ class Settings(BaseSettings):
 
     # --- AI: Gemini (resume parsing, questions, scoring, group discussion) ---
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.8-flash"
+    gemini_timeout_seconds: float = 20.0   # explicit SDK request timeout
+
+    # --- AI: OpenRouter (secondary provider for quiz operations only) ---
+    # Secrets come from the environment / .env only; nothing here is sent to
+    # the frontend. OPENROUTER_ENABLED defaults to on, but takes effect only
+    # when a real key, model and base URL are configured.
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openrouter/free"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_enabled: bool = True
+    openrouter_timeout_seconds: float = 20.0
+    openrouter_max_retries: int = 1
+    # Resume facts are filtered before any AI call, but there is no separate
+    # consent flag for a second external provider: opt in explicitly.
+    openrouter_allow_resume_context: bool = False
 
     # --- AI: Whisper speech-to-text ---
     whisper_model: str = "base"  # tiny | base | small | medium
@@ -51,6 +73,37 @@ class Settings(BaseSettings):
     gd_max_agent_turns: int = 36  # per discussion, caps Gemini usage
     gd_max_minutes: int = 20
 
+    # --- Quiz engine (AI-generated assessments + hybrid evaluation) ---
+    quiz_min_questions: int = 5
+    quiz_max_questions: int = 50
+    quiz_default_duration_seconds: int = 900
+    quiz_generation_retries: int = 2          # extra validation attempts after a failed/invalid batch
+    quiz_verify_answers: bool = True          # second AI pass validates generated answer keys
+    # Bounded transport retries inside the provider manager. Validation
+    # regeneration stays in quiz_generator; the two layers do not multiply.
+    quiz_provider_max_retries: int = 2        # extra Gemini attempts on retryable errors
+    quiz_provider_retry_base_seconds: float = 0.5
+    quiz_provider_retry_max_seconds: float = 4.0
+    quiz_openrouter_correction_attempts: int = 1  # bounded JSON-format correction retries
+    quiz_generate_per_hour: int = 60          # per-student quota for POST /quizzes/generate
+    quiz_max_answer_chars: int = 20000        # one written answer
+    quiz_max_code_chars: int = 50000          # one submitted program
+    quiz_max_submission_kb: int = 256         # whole submission payload
+
+    # Isolated code runner. "none" reports coding evaluation as unavailable;
+    # "docker" runs each test in a throwaway, network-less container;
+    # "http" forwards to an external sandbox service (QUIZ_SANDBOX_URL).
+    quiz_sandbox_provider: str = "none"       # none | docker | http
+    quiz_sandbox_url: str = ""
+    quiz_sandbox_timeout_seconds: int = 10
+    quiz_sandbox_memory_mb: int = 256
+    quiz_sandbox_cpus: float = 0.5
+    quiz_sandbox_image_python: str = "python:3.12-alpine"
+    quiz_sandbox_image_javascript: str = "node:20-alpine"
+    quiz_sandbox_image_java: str = "eclipse-temurin:21-jdk-alpine"
+    quiz_sandbox_image_c: str = "gcc:13"
+    quiz_sandbox_image_cpp: str = "gcc:13"
+
     # --- AI: computer vision ---
     yolo_weights: str = "yolov8n.pt"
 
@@ -64,6 +117,16 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def openrouter_available(self) -> bool:
+        """True only when OpenRouter is explicitly usable from the environment."""
+        return bool(
+            self.openrouter_enabled
+            and _has_usable_key(self.openrouter_api_key)
+            and str(self.openrouter_model or "").strip()
+            and str(self.openrouter_base_url or "").strip()
+        )
 
 
 @lru_cache

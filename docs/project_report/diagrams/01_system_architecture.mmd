@@ -1,0 +1,61 @@
+flowchart TB
+    %% Overall System Architecture of MockMate
+    subgraph Client["Client Layer (React 19 + Vite 6)"]
+        direction TB
+        UI["Web Browser\n(React Router 7)"]
+        APIC["apiClient.js\nSingle network layer"]
+        LS["localStorage / sessionStorage\nOffline drafts & JWT"]
+    end
+
+    subgraph API["API Layer (FastAPI)"]
+        direction TB
+        GW["CORS + JWT Middleware"]
+        RTR["Routers:\n/auth /users /resumes\n/interviews /quizzes /sessions\n/group-discussions"]
+    end
+
+    subgraph AI["AI Services Layer"]
+        direction TB
+        GEM["Gemini (Google GenAI)\nQuestions · Resume · Scoring · GD"]
+        WHI["Whisper\nSpeech-to-text"]
+        YOL["YOLOv8 + OpenCV\nVision / Presence"]
+    end
+
+    subgraph SANDBOX["Code Execution Layer"]
+        direction TB
+        DOC["Docker Container\nnetwork-less · read-only · capped"]
+        HTTP["HTTP Sandbox Service\n(external provider)"]
+    end
+
+    subgraph DB["Data Layer (SQLAlchemy + SQLite/MySQL)"]
+        direction TB
+        USR["users"]
+        RES["resumes"]
+        INT["interview_sessions"]
+        ANS["answers"]
+        QUIZ["quiz_attempts"]
+        RSLT["results"]
+        GD["group_discussions"]
+    end
+
+    UI --> APIC
+    APIC -->|HTTPS / JWT| GW
+    GW --> RTR
+    RTR -->|question gen / scoring| GEM
+    RTR -->|transcription| WHI
+    RTR -->|presence / liveness| YOL
+    RTR -->|coding tests| DOC
+    RTR -->|coding tests| HTTP
+    RTR <-->|persist| USR
+    RTR <-->|persist| RES
+    RTR <-->|persist| INT
+    RTR <-->|persist| ANS
+    RTR <-->|persist| QUIZ
+    RTR <-->|persist| RSLT
+    RTR <-->|persist| GD
+    LS -.->|offline fallback| APIC
+
+    style Client fill:#e3f1fc,stroke:#087f91,stroke-width:2px
+    style API fill:#d9f4f7,stroke:#087f91,stroke-width:2px
+    style AI fill:#d8f5f1,stroke:#16bfae,stroke-width:2px
+    style SANDBOX fill:#fff4f4,stroke:#a33,stroke-width:2px
+    style DB fill:#f5fcfd,stroke:#06606e,stroke-width:2px

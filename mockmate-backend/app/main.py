@@ -11,9 +11,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import models  # noqa: F401 — registers the tables
-from .ai import gemini, speech, vision
+from .ai import gemini, providers, speech, vision
 from .config import get_settings
 from .database import Base, SessionLocal, engine
+from .migrations import ensure_schema
 from .routers import auth, group_discussions, interviews, quizzes, resumes, sessions, users
 from .seed import seed_demo_data
 
@@ -24,14 +25,21 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    # create_all never adds columns to an existing table, so installed
+    # databases get the dynamic-quiz columns added in place (additive only).
+    ensure_schema(engine)
     with SessionLocal() as db:
         seed_demo_data(db)
     if gemini.is_enabled():
         logging.getLogger("mockmate").info("Gemini is enabled for questions, resume parsing, scoring and discussions")
     else:
         logging.getLogger("mockmate").warning(
-            "GEMINI_API_KEY is not set — using the built-in question bank and scoring rules. "
-            "Add your key to mockmate-backend/.env and restart to enable Gemini."
+            "GEMINI_API_KEY is not set — quiz requests will try OpenRouter (when configured) "
+            "and then the built-in question bank. Add a key to mockmate-backend/.env and restart."
+        )
+    if providers.get_quiz_ai().openrouter_provider.available():
+        logging.getLogger("mockmate").info(
+            "OpenRouter is enabled as the secondary quiz provider (model: %s).", settings.openrouter_model
         )
     if settings.secret_key == "change-this-secret-key-in-production":
         logging.getLogger("mockmate").warning(
@@ -68,6 +76,15 @@ for router in (auth.router, users.router, resumes.router, interviews.router, gro
 @app.get(f"{settings.api_prefix}/health", tags=["health"])
 def health():
     """Shows which AI engines are ready."""
+    from .services import sandbox
+
+    capabilities = providers.get_quiz_ai().capabilities()
+    generation = (
+        "gemini + openrouter" if capabilities["gemini"] and capabilities["openrouter"]
+        else "gemini" if capabilities["gemini"]
+        else "openrouter" if capabilities["openrouter"]
+        else "curated aptitude bank only"
+    )
     return {
         "status": "ok",
         "ai": {
@@ -75,5 +92,11 @@ def health():
             "whisper": speech.model_status(),
             "yolo": vision.yolo_status(),
             "opencv": "ready",
+        },
+        "quiz": {
+            "generation": generation,
+            "openrouter": "ready" if capabilities["openrouter"] else "not configured",
+            "shortAnswerEvaluation": "ready" if capabilities["shortAnswerEvaluation"] else "unavailable",
+            "codingEvaluation": sandbox.status(),
         },
     }

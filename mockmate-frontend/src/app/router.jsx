@@ -25,6 +25,8 @@ const InterviewSetupPage = lazy(() => import('@/pages/practice/InterviewSetupPag
 const InterviewPage = lazy(() => import('@/pages/interview/InterviewPage'));
 const GroupDiscussionPage = lazy(() => import('@/features/group-discussion/pages/GroupDiscussionPage'));
 const QuizPage = lazy(() => import('@/pages/quiz/QuizPage'));
+const QuizSetupPage = lazy(() => import('@/pages/quiz/QuizSetupPage'));
+const QuizReviewPage = lazy(() => import('@/pages/quiz/QuizReviewPage'));
 const ResultsPage = lazy(() => import('@/pages/results/ResultsPage'));
 const HistoryPage = lazy(() => import('@/pages/history/HistoryPage'));
 const ProfilePage = lazy(() => import('@/pages/profile/ProfilePage'));
@@ -36,9 +38,11 @@ const NotFoundPage = lazy(() => import('@/pages/errors/NotFoundPage'));
  *  Public (PublicLayout)      /  /how-it-works  /login  /signup
  *  Student (StudentLayout — navbar, toggle sidebar, mesh background)
  *                             /dashboard  /resume  /practice  /practice/interview-setup
+ *                             /practice/quiz-setup  /quiz/:quizId/review
  *                             /history  /profile  /results/:resultId
  *  Live sessions (SessionLayout — focused, no sidebar)
  *                             /session/interview  /session/quiz
+ *                             /session/quiz/:quizId
  *  Group discussion (own full-screen + normal layouts)  /session/group-discussion
  */
 export const router = createBrowserRouter([
@@ -68,6 +72,8 @@ export const router = createBrowserRouter([
           { path: '/resume', element: <ResumePage /> },
           { path: '/practice', element: <PracticeSelectionPage /> },
           { path: '/practice/interview-setup', element: <InterviewSetupPage /> },
+          { path: '/practice/quiz-setup', element: <QuizSetupPage /> },
+          { path: '/quiz/:quizId/review', element: <QuizReviewPage /> },
           { path: '/history', element: <HistoryPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/results/:resultId', element: <ResultsPage /> },
@@ -79,6 +85,7 @@ export const router = createBrowserRouter([
         children: [
           { path: '/session/interview', element: <InterviewPage /> },
           { path: '/session/quiz', element: <QuizPage /> },
+          { path: '/session/quiz/:quizId', element: <QuizPage /> },
         ],
       },
       // The group discussion has its own immersive / normal layouts.

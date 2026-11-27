@@ -1,6 +1,7 @@
 import Button from '@/components/common/Button';
 import ProgressBar from '@/components/common/ProgressBar';
 import { Send } from 'lucide-react';
+import { isAnswerProvided } from '@/utils/quizAnswers';
 import styles from './QuizNavigator.module.css';
 
 /**
@@ -8,7 +9,7 @@ import styles from './QuizNavigator.module.css';
  * question, and the Submit button.
  */
 export default function QuizNavigator({ questions, answers, currentIndex, onSelect, onSubmit }) {
-  const answeredCount = Object.keys(answers).length;
+  const answeredCount = questions.filter((question) => isAnswerProvided(question, answers[question.id])).length;
 
   return (
     <aside className={styles.panel} aria-label="Question navigator">
@@ -22,7 +23,7 @@ export default function QuizNavigator({ questions, answers, currentIndex, onSele
 
       <ol className={styles.grid}>
         {questions.map((question, index) => {
-          const isAnswered = answers[question.id] !== undefined;
+          const isAnswered = isAnswerProvided(question, answers[question.id]);
           const isCurrent = index === currentIndex;
           return (
             <li key={question.id}>
@@ -31,7 +32,7 @@ export default function QuizNavigator({ questions, answers, currentIndex, onSele
                 className={`${styles.cell} ${isAnswered ? styles.answered : ''} ${isCurrent ? styles.current : ''}`}
                 onClick={() => onSelect(index)}
                 aria-current={isCurrent ? 'step' : undefined}
-                aria-label={`Question ${index + 1}${isAnswered ? ', answered' : ', not answered'}`}
+                aria-label={`Question ${index + 1} (${question.format ?? 'mcq'})${isAnswered ? ', answered' : ', not answered'}`}
               >
                 {index + 1}
               </button>

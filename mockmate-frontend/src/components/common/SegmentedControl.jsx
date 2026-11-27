@@ -24,9 +24,10 @@ export default function SegmentedControl({ options, value, onChange, label, full
             type="button"
             role="radio"
             aria-checked={isSelected}
-            className={`${styles.option} ${isSelected ? styles.selected : ''}`}
+            className={`${styles.option} ${isSelected ? styles.selected : ''} ${option.disabled ? styles.disabled : ''}`}
             onClick={() => onChange(option.value)}
-            title={option.description}
+            disabled={option.disabled}
+            title={option.description ?? (option.disabled ? 'Not available' : undefined)}
           >
             {option.label}
           </button>

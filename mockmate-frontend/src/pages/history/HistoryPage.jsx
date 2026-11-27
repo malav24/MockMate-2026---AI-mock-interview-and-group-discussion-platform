@@ -8,6 +8,7 @@ import EmptyState from '@/components/common/EmptyState';
 import StatusBadge from '@/components/common/StatusBadge';
 import SegmentedControl from '@/components/common/SegmentedControl';
 import { Skeleton } from '@/components/common/Loader';
+import QuizAnalyticsPanel from '@/features/quiz/QuizAnalyticsPanel';
 import { MODE_ICONS } from '@/features/practice/modeIcons';
 import { getSessionHistory } from '@/services/analyticsService';
 import { PRACTICE_MODES, getModeById } from '@/data/practiceModes';
@@ -58,9 +59,15 @@ export default function HistoryPage() {
         title="Practice history"
         description="Every session you have completed, with a link to its full report."
         actions={
-          <Button to="/practice" iconRight={ArrowRight}>
-            New session
-          </Button>
+          modeFilter === 'quiz' ? (
+            <Button to="/practice/quiz-setup" iconRight={ArrowRight}>
+              New assessment
+            </Button>
+          ) : (
+            <Button to="/practice" iconRight={ArrowRight}>
+              New session
+            </Button>
+          )
         }
       />
 
@@ -76,6 +83,14 @@ export default function HistoryPage() {
             <Skeleton key={key} height={56} />
           ))}
         </div>
+      )}
+
+      {!isLoading && modeFilter === 'quiz' && history.some((item) => item.mode === 'quiz') && (
+        <section className={styles.quizAnalytics} aria-labelledby="quiz-analytics-title">
+          <h2 id="quiz-analytics-title">Quiz analytics</h2>
+          <p>Scores below come only from submitted quiz attempts.</p>
+          <QuizAnalyticsPanel />
+        </section>
       )}
 
       {!isLoading && filteredHistory.length === 0 && (

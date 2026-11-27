@@ -1,0 +1,35 @@
+flowchart TB
+    %% Coding Evaluation & Sandbox Workflow
+    Start([Coding question submitted]) --> Extract["Extract code from answer\n({ code: string })\nEnforce 50,000-char limit"]
+    Extract --> Lang{"Supported language?"}
+    Lang -->|python/java/c/cpp/\njavascript| Preflight["Preflight check\n(Docker image present\nor HTTP URL configured)"]
+    Lang -->|other| Unavailable["SandboxUnavailable\n→ not_evaluated\n→ excluded from score"]
+    Preflight -->|image missing| Unavailable
+    Preflight -->|ok| TempDir["Create temporary directory\n(read-only workspace mounted)"]
+    TempDir --> Write["Write source file\n(main.py / Main.java /\nmain.c / main.cpp / main.js)"]
+    Write --> Loop{More test cases?}
+
+    Loop -->|Yes| Run["docker run --rm -i\n--network none --read-only\n--memory 256m --cpus 0.5\n--pids-limit 64\n--tmpfs /tmp:rw,noexec,nosuid\nimage command < input"]
+    Run --> Compare["Compare stdout\n(normalised: CRLF→LF,\ntrailing whitespace stripped)\nvs expectedOutput"]
+    Compare --> Record["Record test result\n(passed, output, error,\ndurationMs)\nHidden tests: only Passed/Failed\nmessage, never input/expected"]
+    Record --> Loop
+
+    Loop -->|No| Aggregate["Aggregate coding score\n(points × passed ÷ total)\nstatus: correct / partial / incorrect"]
+    Aggregate --> Return["Return test results\n(visible tests show input/output;\nhidden tests show Passed/Failed\nonly)"]
+    Return --> End([End])
+
+    subgraph Isolation["Isolation measures (verified in code)"]
+        IS1["--network none (no network access)"]
+        IS2["--read-only root filesystem"]
+        IS3["--memory 256m + --memory-swap 256m"]
+        IS4["--cpus 0.5 (CPU cap)"]
+        IS5["--pids-limit 64 (process cap)"]
+        IS6["--tmpfs /tmp:rw,noexec,nosuid,size=64m"]
+        IS7["Workspace mounted read-only\n(workspace → /work:ro)"]
+        IS8["10-second timeout per test\n(subprocess.TimeoutExpired)"]
+    end
+
+    style Start fill:#d8f5f1,stroke:#16bfae
+    style End fill:#d8f5f1,stroke:#16bfae
+    style Unavailable fill:#fff4f4,stroke:#a33
+    style Isolation fill:#f5fcfd,stroke:#06606e

@@ -9,7 +9,10 @@ import pytest
 
 _db_dir = tempfile.mkdtemp()
 os.environ.setdefault("DATABASE_URL", f"sqlite:///{_db_dir}/test.db")
+# Tests must never consume real provider quota or send student data off-box.
+# Both providers stay disabled unless an individual test opts in with a mock.
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["OPENROUTER_API_KEY"] = ""
 os.environ["GOOGLE_STT_FALLBACK"] = "false"
 
 from fastapi.testclient import TestClient  # noqa: E402

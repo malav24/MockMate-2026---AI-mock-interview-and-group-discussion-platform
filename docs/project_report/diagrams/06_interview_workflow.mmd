@@ -1,0 +1,24 @@
+flowchart TB
+    %% Interview Workflow
+    Start([Start]) --> Login["Student logs in\n(JWT token)"]
+    Login --> Setup["Interview setup\n(domain, difficulty, basis,\nquestion count)"]
+    Setup --> Create["POST /interviews\nCreate session → questions\n(Gemini or question bank)"]
+    Create --> QLoop{More questions?}
+
+    QLoop -->|Yes| Display["Display question\n(student speaks)"]
+    Display --> Record["POST /interviews/{id}/answers\nAudio upload → Whisper\n(transcript + delivery metrics)"]
+    Record --> Store["Store Answer row\n(transcript, pace, fillers,\nclarity)"]
+    Store --> FrameLoop{More frames?}
+
+    FrameLoop -->|Yes| Capture["POST /interviews/{id}/frames\nCamera frame → YOLO + OpenCV\n(presence, gaze, posture)"]
+    Capture --> StoreFrame["Update presence counters\n(eye contact, composure)"]
+    StoreFrame --> FrameLoop
+    FrameLoop -->|No| QLoop
+
+    QLoop -->|No| Complete["POST /interviews/{id}/complete\nScoring engine\n(Content 50 + Delivery 30 + Presence 20)"]
+    Complete --> Scorecard["Create Result row\n(100 points, strengths,\nimprovements, suggestions)"]
+    Scorecard --> View["View scorecard\n(GET /sessions/{id}/report)"]
+    View --> End([End])
+
+    style Start fill:#d8f5f1,stroke:#16bfae
+    style End fill:#d8f5f1,stroke:#16bfae

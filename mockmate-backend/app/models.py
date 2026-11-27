@@ -208,12 +208,39 @@ class GroupDiscussionTurn(Base):
 
 
 class QuizAttempt(Base):
+    """One assessment attempt: public snapshot + private answer key + evaluation.
+
+    New columns are nullable so rows created before the dynamic quiz engine
+    (which only stored `question_ids`) keep working; the router falls back to
+    the curated bank for those legacy attempts.
+    """
+
     __tablename__ = "quiz_attempts"
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: new_id("quiz"))
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     question_ids: Mapped[list] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+
+    # --- Dynamic quiz engine -------------------------------------------------
+    category: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    categories: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    config: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    questions: Mapped[list | None] = mapped_column(JSON, nullable=True)          # public (no answers)
+    answer_key: Mapped[list | None] = mapped_column(JSON, nullable=True)         # private, never sent
+    submitted_answers: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    evaluation: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    generation: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    status: Mapped[str | None] = mapped_column(String(20), nullable=True, default="in_progress")
+    result_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True, default=0)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, default=utc_now)
 
 
 class Result(Base):
@@ -261,5 +288,10 @@ class Result(Base):
 
     def total_score(self) -> int:
         if self.mode == "quiz":
-            return sum(section["correct"] * 10 for section in self.section_scores or [])
+            sections = self.section_scores or []
+            # Dynamic quizzes store the earned points per category; legacy
+            # quizzes only stored a correct count (10 points per question).
+            if any("score" in section for section in sections):
+                return min(100, int(round(sum(float(section.get("score") or 0) for section in sections))))
+            return sum(section.get("correct", 0) * 10 for section in sections)
         return int(sum((self.criteria_scores or {}).values()))

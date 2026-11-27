@@ -1,0 +1,38 @@
+flowchart TB
+    %% Hybrid Evaluation Workflow
+    Start([Submission received]) --> Parse["Parse answers dict\n(question_id → answer)"]
+    Parse --> Validate["Validate submission\n(payload size, answer count,\ncode length limits)"]
+    Validate --> Loop{More questions?}
+
+    Loop -->|Yes| Fetch["Fetch question + key\n(from attempt snapshot)"]
+    Fetch --> Type{Question format?}
+
+    Type -->|MCQ / multi-select| EvalMCQ["Exact option match\n(correctIndex / correctIndices)"]
+    Type -->|Numerical| EvalNum["Normalise (commas, %, ₹,\nfractions) + tolerance\n(absolute + relative)"]
+    Type -->|Short answer| EvalSA["Gemini rubric grading\n(criterion scores + feedback)"]
+    Type -->|Coding| EvalCode["Isolated sandbox\n(Docker / HTTP)\nvisible + hidden tests"]
+
+    EvalMCQ --> ResultQ["Record result\n(points, earnedPoints,\nstatus: correct/incorrect)"]
+    EvalNum --> ResultQ
+    EvalSA --> ResultQ
+    EvalCode --> ResultQ
+
+    ResultQ --> Loop
+
+    Loop -->|No| Aggregate["Aggregate\n(earnedPoints, evaluatedPoints,\ntotalPoints, scorePercent)"]
+    Aggregate --> Status{Evaluation status?}
+    Status -->|All evaluated| MarkComplete["status = complete"]
+    Status -->|Some not_evaluated| MarkPartial["status = partial"]
+    Status -->|None evaluated| MarkUnavailable["status = unavailable"]
+
+    MarkComplete --> Build["Build Result row\n(100-point scale, sections,\nstrengths, improvements)"]
+    MarkPartial --> Build
+    MarkUnavailable --> Build
+
+    Build --> Persist["Persist QuizAttempt + Result\n(idempotent: duplicate submit\nreturns first result)"]
+    Persist --> Return["Return scorecard JSON\n(GET /quizzes/{id}/result)"]
+    Return --> End([End])
+
+    style Start fill:#d8f5f1,stroke:#16bfae
+    style End fill:#d8f5f1,stroke:#16bfae
+    style MarkUnavailable fill:#fff4f4,stroke:#a33

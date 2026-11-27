@@ -78,11 +78,34 @@ All endpoints except register, login and health need `Authorization: Bearer <tok
 
 ## Settings (`.env`)
 
+The backend reads `mockmate-backend/.env` (or environment variables), not
+`.env.example`. Run `setup.bat` to create `.env` from the template, then put your
+key after `GEMINI_API_KEY=` in `.env` and restart the backend. Keep real keys out
+of `.env.example`.
+
+For quizzes, Gemini is the primary provider. A bounded retry handles temporary
+429/503/timeout failures; if Gemini remains unavailable, OpenRouter is tried
+with its free model router. If both fail, only the curated aptitude bank is
+used — and only where it supports the requested configuration. Every quiz
+response reports `generation.status` as `AI_GENERATED`, `FALLBACK_GENERATED`
+or `AI_UNAVAILABLE`. API keys are never returned to the frontend or logged.
+
 | Variable          | Default                  | Meaning                                         |
 | ----------------- | ------------------------ | ----------------------------------------------- |
 | `DATABASE_URL`    | SQLite file `mockmate.db`| `mysql+pymysql://user:pass@host:3306/mockmate` for MySQL |
 | `SECRET_KEY`      | development value        | Signs login tokens — change it in production    |
-| `GEMINI_API_KEY`  | empty                    | Enables Gemini; empty → built-in fallbacks      |
+| `GEMINI_API_KEY`  | empty                    | Enables Gemini; empty → OpenRouter/fallbacks    |
+| `GEMINI_TIMEOUT_SECONDS` | `20`               | Gemini SDK timeout (minimum 10 s, API enforced) |
+| `OPENROUTER_API_KEY` | empty                 | Enables the secondary quiz AI provider          |
+| `OPENROUTER_MODEL`| `openrouter/free`        | Model router used for chat completions          |
+| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | API base URL                           |
+| `OPENROUTER_ENABLED` | `true`                | Set `false` to disable OpenRouter explicitly    |
+| `OPENROUTER_TIMEOUT_SECONDS` | `20`           | Explicit per-request timeout                    |
+| `OPENROUTER_MAX_RETRIES` | `1`               | Extra attempts on retryable OpenRouter errors   |
+| `OPENROUTER_ALLOW_RESUME_CONTEXT` | `false` | Opt-in to sending filtered resume facts to OpenRouter |
+| `QUIZ_PROVIDER_MAX_RETRIES` | `2`         | Bounded Gemini backoff retries                  |
+| `QUIZ_PROVIDER_RETRY_BASE_SECONDS` | `0.5` | Exponential backoff base                   |
+| `QUIZ_PROVIDER_RETRY_MAX_SECONDS` | `4`  | Exponential backoff ceiling                     |
 | `WHISPER_MODEL`   | `base`                   | `tiny`, `base`, `small` or `medium`             |
 | `WHISPER_DEVICE`  | `cpu`                    | `cuda` with an NVIDIA GPU                       |
 | `CORS_ORIGINS`    | local dev addresses      | Web-app addresses allowed to call the API       |

@@ -1,0 +1,40 @@
+flowchart TB
+    %% Level 0 DFD - Context Diagram
+    Student[(Student)]
+    Admin[(System Admin)]
+
+    Student -->|Login credentials| Login[Login / Register]
+    Student -->|Assessment config| Gen[Quiz Generator]
+    Student -->|Answers| Eval[Hybrid Evaluator]
+    Student -->|Session data| Sess[Interview Session]
+    Student -->|Resume file| Resume[Resume Parser]
+    Student -->|Request| Hist[History / Analytics]
+
+    Login -->|JWT token| Student
+    Gen -->|Questions| Student
+    Eval -->|Score + feedback| Student
+    Sess -->|Scorecard| Student
+    Resume -->|Structured profile| Student
+    Hist -->|History rows + charts| Student
+
+    Admin -->|Configure sandbox| Sandbox[Code Sandbox]
+    Admin -->|API keys| Config[Settings]
+
+    subgraph External["External Systems"]
+        Gemini[Google Gemini AI]
+        Whisper[Whisper STT]
+        YOLO[YOLOv8 + OpenCV]
+        Sandbox
+        Config
+    end
+
+    Login -.->|calls| Gemini
+    Gen -.->|calls| Gemini
+    Eval -.->|calls| Gemini
+    Eval -.->|runs tests| Sandbox
+    Sess -.->|transcribes| Whisper
+    Sess -.->|analyses frames| YOLO
+    Resume -.->|calls| Gemini
+    Config -.->|reads| .env[.env file]
+
+    style External fill:#f5fcfd,stroke:#06606e

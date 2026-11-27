@@ -3,6 +3,26 @@
   overflow-x: auto;
 }
 
+.quizAnalytics {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.quizAnalytics h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.quizAnalytics > p {
+  margin: var(--space-1) 0 var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .tableWrap {
   background: var(--color-surface);
   border: 1px solid var(--color-border);

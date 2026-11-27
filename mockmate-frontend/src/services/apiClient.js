@@ -138,13 +138,26 @@ export async function request(path, { method = 'GET', body, headers = {} } = {})
 
   if (!response.ok) {
     let message = `Request failed (${response.status})`;
+    let code;
+    let details;
     try {
       const errorBody = await response.json();
-      message = errorBody.detail ?? message; // FastAPI puts errors in "detail"
+      const detail = errorBody.detail ?? errorBody; // FastAPI puts errors in "detail"
+      if (typeof detail === 'string') {
+        message = detail;
+      } else if (detail && typeof detail === 'object') {
+        // The quiz engine returns { code, message, details } for actionable errors.
+        message = detail.message ?? message;
+        code = detail.code;
+        details = detail.details;
+      }
     } catch {
       // Response was not JSON — keep the default message.
     }
-    throw new ApiError(message, response.status);
+    const error = new ApiError(message, response.status);
+    error.code = code;
+    error.details = details;
+    throw error;
   }
 
   return response.status === 204 ? null : response.json();

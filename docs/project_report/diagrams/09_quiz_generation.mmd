@@ -1,0 +1,36 @@
+flowchart TB
+    %% Quiz Generation Workflow (Gemini + Fallback)
+    Start([POST /quizzes/generate]) --> RateLimit["Rate-limit check\n(60 per hour per student)"]
+    RateLimit -->|rejected| TooMany["HTTP 429\nRetry-After header"]
+    RateLimit -->|ok| ResumeCheck{"Resume basis?"}
+    ResumeCheck -->|yes| ResumeLoad["Load user resume analysis\n(filter relevant skills,\nprojects, experience)"]
+    ResumeCheck -->|no| GenConfig["Normalize config\n(validate categories, topics,\nformats, count, duration)"]
+    ResumeLoad --> GenConfig
+    GenConfig -->|invalid| ConfigError["HTTP 422\n{code, message, details}"]
+    GenConfig -->|valid| GeminiCall{"Gemini\nconfigured?"}
+    GeminiCall -->|no| Fallback["Curated aptitude bank\n(MCQ only, aptitude category)\nengine = fallback_bank"]
+    GeminiCall -->|yes| Prompt["Build Gemini prompt\n(plan, topics, difficulty,\nlanguage, resume facts)"]
+    Prompt --> Gemini1["Gemini call #1\n(generate questions)"]
+    Gemini1 --> Validate["Validate each question\n(structure, format, category,\nduplicate detection)"]
+    Validate -->|invalid| Retry{Attempts < max?}
+    Retry -->|yes| Prompt
+    Retry -->|no| Fail["HTTP 503\nNo questions fabricated"]
+    Validate -->|valid| Verify["Gemini call #2\n(independent answer-key\nverifier)"]
+    Verify -->|corrected| ApplyFix["Apply corrected answer keys"]
+    Verify -->|invalid| Drop["Drop invalid question"]
+    Verify -->|ok| Keep["Keep question"]
+    ApplyFix --> Finalise["Assign IDs + points\n(100 split across questions)"]
+    Drop --> Finalise
+    Keep --> Finalise
+    Finalise -->|aptitude shortfall| TopUp["Top up from curated bank\n(no duplication)"]
+    TopUp --> Persist["Persist QuizAttempt\n(questions public, answer_key\nprivate, generation metadata)"]
+    Fail --> Persist
+    Persist --> Return["Return attempt payload\n(questions without answer keys)"]
+    Return --> End([End])
+
+    style Start fill:#d8f5f1,stroke:#16bfae
+    style End fill:#d8f5f1,stroke:#16bfae
+    style TooMany fill:#fff4f4,stroke:#a33
+    style ConfigError fill:#fff4f4,stroke:#a33
+    style Fail fill:#fff4f4,stroke:#a33
+    style Fallback fill:#f5fcfd,stroke:#06606e

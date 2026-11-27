@@ -1,0 +1,38 @@
+flowchart TB
+    %% User Use-Case Diagram
+    actor Student["Student / Job Seeker"]
+
+    Student --> UC1["Register & Log In\n(JWT session)"]
+    Student --> UC2["Upload & Analyse Resume\n(PDF/DOCX → Gemini)"]
+    Student --> UC3["Start Mock Interview\n(domain · difficulty · resume-based)"]
+    Student --> UC4["Answer Questions\n(speech → Whisper transcript)"]
+    Student --> UC5["View Scorecard & Feedback\n(Content · Delivery · Presence)"]
+    Student --> UC6["Set Up Quiz Assessment\n(categories · formats · difficulty)"]
+    Student --> UC7["Attempt Quiz\n(MCQ · numerical · short answer · coding)"]
+    Student --> UC8["Review Questions & Answers\n(post-submission only)"]
+    Student --> UC9["View History & Analytics\n(student-scoped)"]
+    Student --> UC10["Retry a Quiz\n(same configuration)"]
+
+    subgraph Authentication["Authentication"]
+        UC1
+    end
+    subgraph Interview["Interview Practice"]
+        UC2
+        UC3
+        UC4
+        UC5
+    end
+    subgraph Assessment["Quiz & Aptitude"]
+        UC6
+        UC7
+        UC8
+        UC10
+    end
+    subgraph Progress["Progress Tracking"]
+        UC9
+    end
+
+    style Authentication fill:#e3f1fc,stroke:#087f91
+    style Interview fill:#d9f4f7,stroke:#087f91
+    style Assessment fill:#d8f5f1,stroke:#16bfae
+    style Progress fill:#f5fcfd,stroke:#06606e

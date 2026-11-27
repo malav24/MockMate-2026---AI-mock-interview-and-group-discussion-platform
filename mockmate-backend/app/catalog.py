@@ -29,6 +29,15 @@ def domain_for_programme(programme: str) -> str:
     return match["id"] if match else domains()[0]["id"]
 
 
+def quiz_catalog() -> dict:
+    """Categories, topics, formats, difficulties and programming languages."""
+    return load("quiz_catalog")
+
+
+def quiz_category(category_id: str) -> dict | None:
+    return quiz_catalog()["categories"].get(category_id)
+
+
 def rubric() -> dict:
     """{content|delivery|presence: {label, maxPoints, criteria: [{key, label, maxPoints}]}}"""
     return load("rubric")

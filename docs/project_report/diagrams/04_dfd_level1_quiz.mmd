@@ -1,0 +1,71 @@
+flowchart TB
+    %% Level 1 DFD - Quiz Generation & Evaluation
+    Student[(Student)]
+
+    subgraph QuizSetup["Quiz Setup (Frontend)"]
+        FS1["Select categories, topics, formats,\ndifficulty, duration, basis"]
+        FS2["Generate assessment request\n(POST /quizzes/generate)"]
+    end
+
+    subgraph API["Quiz API (Backend)"]
+        BA1["Validate config\n(normalize_config)"]
+        BA2["Rate-limit check\n(per-student quota)"]
+        BA3["Generate questions\n(Gemini or fallback bank)"]
+        BA4["Validate & deduplicate\n(quiz_generator)"]
+        BA5["Second-pass verification\n(Gemini verifier)"]
+        BA6["Persist attempt\n(QuizAttempt row)"]
+    end
+
+    subgraph Assessment["Assessment Runner (Frontend)"]
+        FA1["Render questions by format\n(MCQ / numerical / written / coding)"]
+        FA2["Save answers as local draft\n(resume-safe)"]
+        FA3["Countdown timer\n(server remainingSeconds)"]
+        FA4["Submit answers\n(POST /quizzes/{id}/submit)"]
+    end
+
+    subgraph Evaluation["Hybrid Evaluator (Backend)"]
+        EV1["MCQ / multi-select\n(exact option match)"]
+        EV2["Numerical\n(normalisation + tolerance)"]
+        EV3["Short answer\n(Gemini rubric)"]
+        EV4["Coding\n(isolated sandbox)"]
+        EV5["Aggregate score\n(exclude not_evaluated)"]
+    end
+
+    subgraph Result["Result & Review (Backend + Frontend)"]
+        RF1["Create Result row\n(100-point scale)"]
+        RF2["Return scorecard\n(GET /quizzes/{id}/result)"]
+        RF3["Per-question review\n(GET /quizzes/{id}/review)"]
+        RF4["History & analytics\n(GET /quizzes/history, /analytics)"]
+    end
+
+    Student --> FS1
+    FS1 --> FS2
+    FS2 --> BA1
+    BA1 --> BA2
+    BA2 --> BA3
+    BA3 --> BA4
+    BA4 --> BA5
+    BA5 --> BA6
+    BA6 -.->|questions + key| FA1
+    FA1 --> FA2
+    FA2 --> FA3
+    FA3 --> FA4
+    FA4 --> EV1
+    FA4 --> EV2
+    FA4 --> EV3
+    FA4 --> EV4
+    EV1 --> EV5
+    EV2 --> EV5
+    EV3 --> EV5
+    EV4 --> EV5
+    EV5 --> RF1
+    RF1 --> RF2
+    RF2 --> RF3
+    RF3 --> RF4
+    RF4 --> Student
+
+    style QuizSetup fill:#e3f1fc,stroke:#087f91
+    style API fill:#d9f4f7,stroke:#087f91
+    style Assessment fill:#d8f5f1,stroke:#16bfae
+    style Evaluation fill:#fff4f4,stroke:#a33
+    style Result fill:#f5fcfd,stroke:#06606e

@@ -17,7 +17,15 @@ BORDER = colors.HexColor("#daeaf3")
 
 def _component_rows(result: Result) -> list[list[str]]:
     if result.mode == "quiz":
-        return [[s["label"], f"{s['correct'] * 10} / {s['total'] * 10}"] for s in result.section_scores or []]
+        rows = []
+        for section in result.section_scores or []:
+            if "score" in section and "maxScore" in section:
+                # Dynamic quizzes store real points (mixed formats, partial marks).
+                rows.append([section["label"], f"{section['score']:g} / {section['maxScore']:g}"])
+            else:
+                # Legacy quizzes only stored a correct count (10 points each).
+                rows.append([section["label"], f"{section['correct'] * 10} / {section['total'] * 10}"])
+        return rows
     scores = result.criteria_scores or {}
     rows = []
     for component in rubric().values():

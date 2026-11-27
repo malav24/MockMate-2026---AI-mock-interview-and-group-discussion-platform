@@ -30,11 +30,11 @@ export const PRACTICE_MODES = [
     name: 'Quiz & Aptitude',
     shortName: 'Quiz',
     description:
-      'A timed multiple-choice round covering quantitative, logical and verbal reasoning.',
-    duration: '15 min',
-    practises: ['Quantitative aptitude', 'Logical reasoning', 'Verbal ability'],
-    startPath: '/session/quiz',
-    startLabel: 'Start assessment',
+      'A timed assessment in aptitude, programming or technical topics, with MCQ, numerical, written and coding questions generated for you.',
+    duration: '2–120 min',
+    practises: ['Aptitude', 'Programming', 'Technical concepts', 'Code output & debugging'],
+    startPath: '/practice/quiz-setup',
+    startLabel: 'Set up assessment',
   },
 ];
 
